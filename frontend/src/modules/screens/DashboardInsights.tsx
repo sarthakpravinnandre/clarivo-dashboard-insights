@@ -174,7 +174,6 @@ export const DashboardInsights: React.FC = () => {
     if (metadata && metadata.combinations.length > 0 && !singleResult) {
       runSingleAnalysis();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [metadata]);
 
   const runBatchAnalysis = async () => {
