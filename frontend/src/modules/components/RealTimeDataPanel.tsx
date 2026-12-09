@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_BASE } from '../services/api';
 import { useRealTimeDataManager } from './RealTimeDataManager';
 
 interface RealTimeDataPanelProps {
@@ -105,7 +106,7 @@ const RealTimeDataPanel: React.FC<RealTimeDataPanelProps> = ({ onDataReceived })
           break;
       }
 
-      const response = await fetch(`http://localhost:8000/api/v1${endpoint}`, {
+      const response = await fetch(`${API_BASE}${endpoint}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

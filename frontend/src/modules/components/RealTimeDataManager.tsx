@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import toast from 'react-hot-toast';
+import { API_BASE } from '../services/api';
 
 interface RealTimeDataManagerProps {
   onDataUpdate?: (data: any) => void;
@@ -118,7 +119,7 @@ const useRealTimeDataManager = ({ onDataUpdate }: RealTimeDataManagerProps) => {
     if (!currentSource) return;
     
     try {
-      const response = await fetch(`http://localhost:8000/api/v1/realtime/cache/${encodeURIComponent(currentSource)}`);
+      const response = await fetch(`${API_BASE}/realtime/cache/${encodeURIComponent(currentSource)}`);
       const data = await response.json();
       
       if (data.cached && data.data) {

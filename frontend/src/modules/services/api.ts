@@ -39,15 +39,21 @@ async function dedupedAxiosGet<T>(url: string, params?: any): Promise<T> {
 
 // Resolve API base in this priority:
 // 1) Electron preload: window.clarivo.apiBase (production desktop)
-// 2) REACT_APP_API_BASE or REACT_APP_API_BASE_URL (dev overrides)
-// 3) Fallback to http://127.0.0.1:8000
+// 2) REACT_APP_API_BASE or REACT_APP_API_BASE_URL (dev/custom overrides)
+// 3) On localhost/Electron -> http://127.0.0.1:8000; on hosted web (e.g. Vercel Services) -> same-origin /api/v1
+const isLocalHost =
+	typeof window !== 'undefined' &&
+	(window.location.hostname === 'localhost' ||
+		window.location.hostname === '127.0.0.1' ||
+		window.location.protocol === 'file:');
+
 const runtimeBase = (
     typeof window !== 'undefined' && (window as any)?.clarivo?.apiBase
 ) || process.env.REACT_APP_API_BASE
  || process.env.REACT_APP_API_BASE_URL
- || 'http://127.0.0.1:8000';
+ || (isLocalHost ? 'http://127.0.0.1:8000' : '');
 
-export const API_BASE = `${runtimeBase.replace(/\/+$/, '')}/api/v1`;
+export const API_BASE = runtimeBase ? `${runtimeBase.replace(/\/+$/, '')}/api/v1` : '/api/v1';
 
 // Helpful debug so we can see where the frontend is calling
 try { console.info('[Clarivo] API_BASE ->', API_BASE); } catch {}
