@@ -1,0 +1,1461 @@
+{
+  "batch_metadata": {
+    "total_requested": 4,
+    "total_processed": 4,
+    "dataset_rows": 31,
+    "generated_at": "2026-12-07T11:30:28.441649+00:00",
+    "use_llm": false
+  },
+  "batch_summary": {
+    "status_counts": {
+      "healthy": 1,
+      "watch": 1,
+      "critical": 1,
+      "incomplete": 1,
+      "missing": 0
+    },
+    "total_data_quality_issues": 7,
+    "top_performing": [
+      {
+        "filter_key": "Summer | Cell A | India | Supplier 1",
+        "filters": {
+          "Season": "Summer",
+          "Cell": "Cell A",
+          "Country": "India",
+          "Supplier": "Supplier 1"
+        },
+        "health_score": 100.0,
+        "summary": "For Summer | Cell A | India | Supplier 1, current vs. historical performance reflects strong positive momentum: 5 improvement(s), 0 concern(s), and 0 stable metric(s)."
+      },
+      {
+        "filter_key": "Summer | Cell A | USA | Supplier 2",
+        "filters": {
+          "Season": "Summer",
+          "Cell": "Cell A",
+          "Country": "USA",
+          "Supplier": "Supplier 2"
+        },
+        "health_score": 65.0,
+        "summary": "For Summer | Cell A | USA | Supplier 2, current vs. historical performance reflects mixed performance requiring targeted attention: 1 improvement(s), 1 concern(s), and 1 stable metric(s)."
+      },
+      {
+        "filter_key": "Summer | Cell A | India | Supplier 2",
+        "filters": {
+          "Season": "Summer",
+          "Cell": "Cell A",
+          "Country": "India",
+          "Supplier": "Supplier 2"
+        },
+        "health_score": 21.0,
+        "summary": "For Summer | Cell A | India | Supplier 2, current vs. historical performance reflects significant operational concerns requiring immediate intervention: 1 improvement(s), 4 concern(s), and 0 stable metric(s)."
+      }
+    ],
+    "highest_risk": [
+      {
+        "filter_key": "Summer | Cell A | India | Supplier 2",
+        "filters": {
+          "Season": "Summer",
+          "Cell": "Cell A",
+          "Country": "India",
+          "Supplier": "Supplier 2"
+        },
+        "health_score": 21.0,
+        "summary": "For Summer | Cell A | India | Supplier 2, current vs. historical performance reflects significant operational concerns requiring immediate intervention: 1 improvement(s), 4 concern(s), and 0 stable metric(s)."
+      },
+      {
+        "filter_key": "Summer | Cell A | USA | Supplier 2",
+        "filters": {
+          "Season": "Summer",
+          "Cell": "Cell A",
+          "Country": "USA",
+          "Supplier": "Supplier 2"
+        },
+        "health_score": 65.0,
+        "summary": "For Summer | Cell A | USA | Supplier 2, current vs. historical performance reflects mixed performance requiring targeted attention: 1 improvement(s), 1 concern(s), and 1 stable metric(s)."
+      },
+      {
+        "filter_key": "Summer | Cell A | India | Supplier 1",
+        "filters": {
+          "Season": "Summer",
+          "Cell": "Cell A",
+          "Country": "India",
+          "Supplier": "Supplier 1"
+        },
+        "health_score": 100.0,
+        "summary": "For Summer | Cell A | India | Supplier 1, current vs. historical performance reflects strong positive momentum: 5 improvement(s), 0 concern(s), and 0 stable metric(s)."
+      }
+    ]
+  },
+  "results": [
+    {
+      "filter_key": "Summer | Cell A | India | Supplier 1",
+      "filters": {
+        "Season": "Summer",
+        "Cell": "Cell A",
+        "Country": "India",
+        "Supplier": "Supplier 1"
+      },
+      "found": true,
+      "has_current": true,
+      "has_previous": true,
+      "health_status": "healthy",
+      "health_score": 100.0,
+      "comparisons": {
+        "Total Production": {
+          "metric": "Total Production",
+          "unit": "units",
+          "polarity": "higher_is_better",
+          "current": 14220.0,
+          "previous": 12000.0,
+          "current_formatted": "14,220 units",
+          "previous_formatted": "12,000 units",
+          "absolute_change": 2220.0,
+          "percent_change": 18.5,
+          "delta_formatted": "+2,220 units (+18.5%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "significant",
+          "missing_periods": []
+        },
+        "Total Revenue": {
+          "metric": "Total Revenue",
+          "unit": "$",
+          "polarity": "higher_is_better",
+          "current": 586080.0,
+          "previous": 480000.0,
+          "current_formatted": "$586,080",
+          "previous_formatted": "$480,000",
+          "absolute_change": 106080.0,
+          "percent_change": 22.1,
+          "delta_formatted": "+$106,080 (+22.1%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "critical",
+          "missing_periods": []
+        },
+        "Defect Rate": {
+          "metric": "Defect Rate",
+          "unit": "%",
+          "polarity": "lower_is_better",
+          "current": 1.9,
+          "previous": 3.4,
+          "current_formatted": "1.9%",
+          "previous_formatted": "3.4%",
+          "absolute_change": -1.5,
+          "percent_change": -44.12,
+          "delta_formatted": "-1.50 pp (-44.1%)",
+          "direction": "decreased",
+          "outcome": "improvement",
+          "significance": "significant",
+          "missing_periods": []
+        },
+        "Production Efficiency": {
+          "metric": "Production Efficiency",
+          "unit": "%",
+          "polarity": "higher_is_better",
+          "current": 90.0,
+          "previous": 84.2,
+          "current_formatted": "90.0%",
+          "previous_formatted": "84.2%",
+          "absolute_change": 5.8,
+          "percent_change": 6.89,
+          "delta_formatted": "+5.80 pp (+6.9%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "significant",
+          "missing_periods": []
+        },
+        "Supplier Performance": {
+          "metric": "Supplier Performance",
+          "unit": "pts",
+          "polarity": "higher_is_better",
+          "current": 89.0,
+          "previous": 82.0,
+          "current_formatted": "89.0 pts",
+          "previous_formatted": "82.0 pts",
+          "absolute_change": 7.0,
+          "percent_change": 8.54,
+          "delta_formatted": "+7.00 pts (+8.5%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "significant",
+          "missing_periods": []
+        }
+      },
+      "patterns": [
+        {
+          "pattern": "Broad Operational Excellence",
+          "severity": "positive",
+          "detail": "5 tracked metrics improved with zero regressions, reflecting balanced gains across throughput, commercial value, quality, and vendor execution."
+        }
+      ],
+      "data_quality_issues": [],
+      "insights": {
+        "executive_summary": "For Summer | Cell A | India | Supplier 1, current vs. historical performance reflects strong positive momentum: 5 improvement(s), 0 concern(s), and 0 stable metric(s).",
+        "key_insights": [
+          "For Summer | Cell A | India | Supplier 1, current vs. historical performance reflects strong positive momentum: 5 improvement(s), 0 concern(s), and 0 stable metric(s).",
+          "Total Production improved from 12,000 units to 14,220 units (+2,220 units (+18.5%), significant).",
+          "Total Revenue improved from $480,000 to $586,080 (+$106,080 (+22.1%), critical).",
+          "Defect Rate improved from 3.4% to 1.9% (-1.50 pp (-44.1%), significant).",
+          "[Broad Operational Excellence] 5 tracked metrics improved with zero regressions, reflecting balanced gains across throughput, commercial value, quality, and vendor execution."
+        ],
+        "improvements": [
+          "Total Production improved from 12,000 units to 14,220 units (+2,220 units (+18.5%), significant).",
+          "Total Revenue improved from $480,000 to $586,080 (+$106,080 (+22.1%), critical).",
+          "Defect Rate improved from 3.4% to 1.9% (-1.50 pp (-44.1%), significant).",
+          "Production Efficiency improved from 84.2% to 90.0% (+5.80 pp (+6.9%), significant).",
+          "Supplier Performance improved from 82.0 pts to 89.0 pts (+7.00 pts (+8.5%), significant)."
+        ],
+        "concerns": [],
+        "stable_metrics": [],
+        "incomplete_metrics": [],
+        "recommended_actions": [
+          "Document and replicate best practices from Summer | Cell A | India | Supplier 1 across peer cells and suppliers."
+        ],
+        "ai_narrative": "For Summer | Cell A | India | Supplier 1, current vs. historical performance reflects strong positive momentum: 5 improvement(s), 0 concern(s), and 0 stable metric(s)."
+      },
+      "verification": {
+        "passed": true,
+        "mode": "verified_deterministic",
+        "provider": "deterministic",
+        "checks": [
+          {
+            "check": "filter_association",
+            "passed": true,
+            "detail": "Exact filter match confirmed."
+          },
+          {
+            "check": "metric_polarity",
+            "passed": true,
+            "detail": "Metric directions match ground truth."
+          },
+          {
+            "check": "numeric_grounding",
+            "passed": true,
+            "detail": "All 15 cited numeric values verified against dataset."
+          }
+        ],
+        "llm_attempted": false
+      },
+      "provider": "deterministic",
+      "generated_at": "2026-12-07T11:30:28.441141+00:00"
+    },
+    {
+      "filter_key": "Summer | Cell A | India | Supplier 2",
+      "filters": {
+        "Season": "Summer",
+        "Cell": "Cell A",
+        "Country": "India",
+        "Supplier": "Supplier 2"
+      },
+      "found": true,
+      "has_current": true,
+      "has_previous": true,
+      "health_status": "critical",
+      "health_score": 21.0,
+      "comparisons": {
+        "Total Production": {
+          "metric": "Total Production",
+          "unit": "units",
+          "polarity": "higher_is_better",
+          "current": 11983.0,
+          "previous": 11500.0,
+          "current_formatted": "11,983 units",
+          "previous_formatted": "11,500 units",
+          "absolute_change": 483.0,
+          "percent_change": 4.2,
+          "delta_formatted": "+483 units (+4.2%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "moderate",
+          "missing_periods": []
+        },
+        "Total Revenue": {
+          "metric": "Total Revenue",
+          "unit": "$",
+          "polarity": "higher_is_better",
+          "current": 425425.0,
+          "previous": 455000.0,
+          "current_formatted": "$425,425",
+          "previous_formatted": "$455,000",
+          "absolute_change": -29575.0,
+          "percent_change": -6.5,
+          "delta_formatted": "-$29,575 (-6.5%)",
+          "direction": "decreased",
+          "outcome": "concern",
+          "significance": "moderate",
+          "missing_periods": []
+        },
+        "Defect Rate": {
+          "metric": "Defect Rate",
+          "unit": "%",
+          "polarity": "lower_is_better",
+          "current": 6.4,
+          "previous": 2.8,
+          "current_formatted": "6.4%",
+          "previous_formatted": "2.8%",
+          "absolute_change": 3.6,
+          "percent_change": 128.57,
+          "delta_formatted": "+3.60 pp (+128.6%)",
+          "direction": "increased",
+          "outcome": "concern",
+          "significance": "critical",
+          "missing_periods": []
+        },
+        "Production Efficiency": {
+          "metric": "Production Efficiency",
+          "unit": "%",
+          "polarity": "higher_is_better",
+          "current": 82.0,
+          "previous": 86.5,
+          "current_formatted": "82.0%",
+          "previous_formatted": "86.5%",
+          "absolute_change": -4.5,
+          "percent_change": -5.2,
+          "delta_formatted": "-4.50 pp (-5.2%)",
+          "direction": "decreased",
+          "outcome": "concern",
+          "significance": "significant",
+          "missing_periods": []
+        },
+        "Supplier Performance": {
+          "metric": "Supplier Performance",
+          "unit": "pts",
+          "polarity": "higher_is_better",
+          "current": 78.3,
+          "previous": 87.5,
+          "current_formatted": "78.3 pts",
+          "previous_formatted": "87.5 pts",
+          "absolute_change": -9.2,
+          "percent_change": -10.51,
+          "delta_formatted": "-9.20 pts (-10.5%)",
+          "direction": "decreased",
+          "outcome": "concern",
+          "significance": "critical",
+          "missing_periods": []
+        }
+      },
+      "patterns": [
+        {
+          "pattern": "Revenue-per-Unit Compression",
+          "severity": "warning",
+          "detail": "Total Production rose (+483 units (+4.2%)) while Total Revenue declined (-$29,575 (-6.5%)), indicating potential pricing pressure, product-mix shift, or discounting."
+        },
+        {
+          "pattern": "Supplier-Driven Quality Risk",
+          "severity": "critical",
+          "detail": "Supplier Performance declined (-9.20 pts (-10.5%)) alongside rising Defect Rate (+3.60 pp (+128.6%)), pointing toward upstream raw-material or vendor SLAs."
+        },
+        {
+          "pattern": "Systemic Performance Decline",
+          "severity": "critical",
+          "detail": "4 of 5 comparable metrics deteriorated simultaneously, warranting immediate root-cause investigation across cell operations and supplier inputs."
+        }
+      ],
+      "data_quality_issues": [],
+      "insights": {
+        "executive_summary": "For Summer | Cell A | India | Supplier 2, current vs. historical performance reflects significant operational concerns requiring immediate intervention: 1 improvement(s), 4 concern(s), and 0 stable metric(s).",
+        "key_insights": [
+          "For Summer | Cell A | India | Supplier 2, current vs. historical performance reflects significant operational concerns requiring immediate intervention: 1 improvement(s), 4 concern(s), and 0 stable metric(s).",
+          "Total Production improved from 11,500 units to 11,983 units (+483 units (+4.2%), moderate).",
+          "Total Revenue worsened from $455,000 to $425,425 (-$29,575 (-6.5%), moderate).",
+          "Defect Rate worsened from 2.8% to 6.4% (+3.60 pp (+128.6%), critical).",
+          "Production Efficiency worsened from 86.5% to 82.0% (-4.50 pp (-5.2%), significant).",
+          "[Revenue-per-Unit Compression] Total Production rose (+483 units (+4.2%)) while Total Revenue declined (-$29,575 (-6.5%)), indicating potential pricing pressure, product-mix shift, or discounting.",
+          "[Supplier-Driven Quality Risk] Supplier Performance declined (-9.20 pts (-10.5%)) alongside rising Defect Rate (+3.60 pp (+128.6%)), pointing toward upstream raw-material or vendor SLAs.",
+          "[Systemic Performance Decline] 4 of 5 comparable metrics deteriorated simultaneously, warranting immediate root-cause investigation across cell operations and supplier inputs."
+        ],
+        "improvements": [
+          "Total Production improved from 11,500 units to 11,983 units (+483 units (+4.2%), moderate)."
+        ],
+        "concerns": [
+          "Total Revenue worsened from $455,000 to $425,425 (-$29,575 (-6.5%), moderate).",
+          "Defect Rate worsened from 2.8% to 6.4% (+3.60 pp (+128.6%), critical).",
+          "Production Efficiency worsened from 86.5% to 82.0% (-4.50 pp (-5.2%), significant).",
+          "Supplier Performance worsened from 87.5 pts to 78.3 pts (-9.20 pts (-10.5%), critical)."
+        ],
+        "stable_metrics": [],
+        "incomplete_metrics": [],
+        "recommended_actions": [
+          "Audit quality control checkpoints in Cell A (India) and inspect incoming batches from Supplier 2 to curb the Defect Rate increase (+3.60 pp (+128.6%)).",
+          "Initiate a vendor performance review with Supplier 2 for Summer (India) addressing the -9.20 pts (-10.5%) score drop.",
+          "Review line downtime, changeover times, and staffing utilization in Cell A to recover Production Efficiency (-4.50 pp (-5.2%)).",
+          "Evaluate realized unit pricing, order mix, and discount leakage since output held steady or grew while Total Revenue contracted."
+        ],
+        "ai_narrative": "For Summer | Cell A | India | Supplier 2, current vs. historical performance reflects significant operational concerns requiring immediate intervention: 1 improvement(s), 4 concern(s), and 0 stable metric(s)."
+      },
+      "verification": {
+        "passed": true,
+        "mode": "verified_deterministic",
+        "provider": "deterministic",
+        "checks": [
+          {
+            "check": "filter_association",
+            "passed": true,
+            "detail": "Exact filter match confirmed."
+          },
+          {
+            "check": "metric_polarity",
+            "passed": true,
+            "detail": "Metric directions match ground truth."
+          },
+          {
+            "check": "numeric_grounding",
+            "passed": true,
+            "detail": "All 28 cited numeric values verified against dataset."
+          }
+        ],
+        "llm_attempted": false
+      },
+      "provider": "deterministic",
+      "generated_at": "2026-12-07T11:30:28.441476+00:00"
+    },
+    {
+      "filter_key": "Summer | Cell A | USA | Supplier 2",
+      "filters": {
+        "Season": "Summer",
+        "Cell": "Cell A",
+        "Country": "USA",
+        "Supplier": "Supplier 2"
+      },
+      "found": true,
+      "has_current": true,
+      "has_previous": true,
+      "health_status": "watch",
+      "health_score": 65.0,
+      "comparisons": {
+        "Total Production": {
+          "metric": "Total Production",
+          "unit": "units",
+          "polarity": "higher_is_better",
+          "current": 10900.0,
+          "previous": null,
+          "current_formatted": "10,900 units",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Total Revenue": {
+          "metric": "Total Revenue",
+          "unit": "$",
+          "polarity": "higher_is_better",
+          "current": 534100.0,
+          "previous": 510000.0,
+          "current_formatted": "$534,100",
+          "previous_formatted": "$510,000",
+          "absolute_change": 24100.0,
+          "percent_change": 4.73,
+          "delta_formatted": "+$24,100 (+4.7%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "moderate",
+          "missing_periods": []
+        },
+        "Defect Rate": {
+          "metric": "Defect Rate",
+          "unit": "%",
+          "polarity": "lower_is_better",
+          "current": null,
+          "previous": 3.1,
+          "current_formatted": "N/A",
+          "previous_formatted": "3.1%",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Current"
+          ]
+        },
+        "Production Efficiency": {
+          "metric": "Production Efficiency",
+          "unit": "%",
+          "polarity": "higher_is_better",
+          "current": 84.5,
+          "previous": 85.0,
+          "current_formatted": "84.5%",
+          "previous_formatted": "85.0%",
+          "absolute_change": -0.5,
+          "percent_change": -0.59,
+          "delta_formatted": "-0.50 pp (-0.6%)",
+          "direction": "decreased",
+          "outcome": "stable",
+          "significance": "minor",
+          "missing_periods": []
+        },
+        "Supplier Performance": {
+          "metric": "Supplier Performance",
+          "unit": "pts",
+          "polarity": "higher_is_better",
+          "current": 81.0,
+          "previous": 83.0,
+          "current_formatted": "81.0 pts",
+          "previous_formatted": "83.0 pts",
+          "absolute_change": -2.0,
+          "percent_change": -2.41,
+          "delta_formatted": "-2.00 pts (-2.4%)",
+          "direction": "decreased",
+          "outcome": "concern",
+          "significance": "moderate",
+          "missing_periods": []
+        }
+      },
+      "patterns": [],
+      "data_quality_issues": [
+        {
+          "type": "normalized_label",
+          "column": "Season",
+          "row": 7,
+          "raw": "  summer ",
+          "normalized": "Summer",
+          "message": "Normalized 'Season' value '  summer ' -> 'Summer'."
+        },
+        {
+          "type": "normalized_label",
+          "column": "Cell",
+          "row": 7,
+          "raw": "cell a",
+          "normalized": "Cell A",
+          "message": "Normalized 'Cell' value 'cell a' -> 'Cell A'."
+        },
+        {
+          "type": "normalized_label",
+          "column": "Country",
+          "row": 7,
+          "raw": "usa",
+          "normalized": "USA",
+          "message": "Normalized 'Country' value 'usa' -> 'USA'."
+        },
+        {
+          "type": "normalized_label",
+          "column": "Supplier",
+          "row": 7,
+          "raw": "supplier 2",
+          "normalized": "Supplier 2",
+          "message": "Normalized 'Supplier' value 'supplier 2' -> 'Supplier 2'."
+        },
+        {
+          "type": "invalid_out_of_range",
+          "column": "Total Production",
+          "period": "Previous",
+          "row": 7,
+          "raw": -450.0,
+          "message": "Invalid negative/out-of-range 'Total Production' value (-450.0) in Previous period (row 7, expected >= 0.0); excluded from calculation."
+        },
+        {
+          "type": "invalid_out_of_range",
+          "column": "Defect Rate",
+          "period": "Current",
+          "row": 8,
+          "raw": 112.5,
+          "message": "Invalid out-of-range 'Defect Rate' value (112.5) in Current period (row 8, expected <= 100.0); excluded from calculation."
+        }
+      ],
+      "insights": {
+        "executive_summary": "For Summer | Cell A | USA | Supplier 2, current vs. historical performance reflects mixed performance requiring targeted attention: 1 improvement(s), 1 concern(s), and 1 stable metric(s).",
+        "key_insights": [
+          "For Summer | Cell A | USA | Supplier 2, current vs. historical performance reflects mixed performance requiring targeted attention: 1 improvement(s), 1 concern(s), and 1 stable metric(s).",
+          "Total Revenue improved from $510,000 to $534,100 (+$24,100 (+4.7%), moderate).",
+          "Supplier Performance worsened from 83.0 pts to 81.0 pts (-2.00 pts (-2.4%), moderate).",
+          "Total Production: Current=10,900 units, Previous=N/A (comparison unavailable due to missing Previous data)."
+        ],
+        "improvements": [
+          "Total Revenue improved from $510,000 to $534,100 (+$24,100 (+4.7%), moderate)."
+        ],
+        "concerns": [
+          "Supplier Performance worsened from 83.0 pts to 81.0 pts (-2.00 pts (-2.4%), moderate)."
+        ],
+        "stable_metrics": [
+          "Production Efficiency remained stable (85.0% -> 84.5%, -0.50 pp (-0.6%))."
+        ],
+        "incomplete_metrics": [
+          "Total Production: Current=10,900 units, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Defect Rate: Current=N/A, Previous=3.1% (comparison unavailable due to missing Current data)."
+        ],
+        "recommended_actions": [
+          "Initiate a vendor performance review with Supplier 2 for Summer (USA) addressing the -2.00 pts (-2.4%) score drop.",
+          "Remediate 6 data quality issue(s) flagged for Summer | Cell A | USA | Supplier 2 in upstream ETL pipelines before executive sign-off."
+        ],
+        "ai_narrative": "For Summer | Cell A | USA | Supplier 2, current vs. historical performance reflects mixed performance requiring targeted attention: 1 improvement(s), 1 concern(s), and 1 stable metric(s)."
+      },
+      "verification": {
+        "passed": true,
+        "mode": "verified_deterministic",
+        "provider": "deterministic",
+        "checks": [
+          {
+            "check": "filter_association",
+            "passed": true,
+            "detail": "Exact filter match confirmed."
+          },
+          {
+            "check": "metric_polarity",
+            "passed": true,
+            "detail": "Metric directions match ground truth."
+          },
+          {
+            "check": "numeric_grounding",
+            "passed": true,
+            "detail": "All 12 cited numeric values verified against dataset."
+          }
+        ],
+        "llm_attempted": false
+      },
+      "provider": "deterministic",
+      "generated_at": "2026-12-07T11:30:28.441563+00:00"
+    },
+    {
+      "filter_key": "Summer | Cell B | India | Supplier 1",
+      "filters": {
+        "Season": "Summer",
+        "Cell": "Cell B",
+        "Country": "India",
+        "Supplier": "Supplier 1"
+      },
+      "found": true,
+      "has_current": true,
+      "has_previous": false,
+      "health_status": "incomplete",
+      "health_score": 50.0,
+      "comparisons": {
+        "Total Production": {
+          "metric": "Total Production",
+          "unit": "units",
+          "polarity": "higher_is_better",
+          "current": 9800.0,
+          "previous": null,
+          "current_formatted": "9,800 units",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Total Revenue": {
+          "metric": "Total Revenue",
+          "unit": "$",
+          "polarity": "higher_is_better",
+          "current": 392000.0,
+          "previous": null,
+          "current_formatted": "$392,000",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Defect Rate": {
+          "metric": "Defect Rate",
+          "unit": "%",
+          "polarity": "lower_is_better",
+          "current": 2.5,
+          "previous": null,
+          "current_formatted": "2.5%",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Production Efficiency": {
+          "metric": "Production Efficiency",
+          "unit": "%",
+          "polarity": "higher_is_better",
+          "current": 87.2,
+          "previous": null,
+          "current_formatted": "87.2%",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Supplier Performance": {
+          "metric": "Supplier Performance",
+          "unit": "pts",
+          "polarity": "higher_is_better",
+          "current": 86.0,
+          "previous": null,
+          "current_formatted": "86.0 pts",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        }
+      },
+      "patterns": [],
+      "data_quality_issues": [
+        {
+          "type": "missing_historical_period",
+          "period": "Previous",
+          "message": "Missing 'Previous' historical record for Summer | Cell B | India | Supplier 1."
+        }
+      ],
+      "insights": {
+        "executive_summary": "For Summer | Cell B | India | Supplier 1, only Current period metrics are available; historical comparison cannot be completed until Previous period records are supplied.",
+        "key_insights": [
+          "For Summer | Cell B | India | Supplier 1, only Current period metrics are available; historical comparison cannot be completed until Previous period records are supplied.",
+          "Total Production: Current=9,800 units, Previous=N/A (comparison unavailable due to missing Previous data)."
+        ],
+        "improvements": [],
+        "concerns": [],
+        "stable_metrics": [],
+        "incomplete_metrics": [
+          "Total Production: Current=9,800 units, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Total Revenue: Current=$392,000, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Defect Rate: Current=2.5%, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Production Efficiency: Current=87.2%, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Supplier Performance: Current=86.0 pts, Previous=N/A (comparison unavailable due to missing Previous data)."
+        ],
+        "recommended_actions": [],
+        "ai_narrative": "For Summer | Cell B | India | Supplier 1, only Current period metrics are available; historical comparison cannot be completed until Previous period records are supplied."
+      },
+      "verification": {
+        "passed": true,
+        "mode": "verified_deterministic",
+        "provider": "deterministic",
+        "checks": [
+          {
+            "check": "filter_association",
+            "passed": true,
+            "detail": "Exact filter match confirmed."
+          },
+          {
+            "check": "metric_polarity",
+            "passed": true,
+            "detail": "Metric directions match ground truth."
+          },
+          {
+            "check": "numeric_grounding",
+            "passed": true,
+            "detail": "All 1 cited numeric values verified against dataset."
+          }
+        ],
+        "llm_attempted": false
+      },
+      "provider": "deterministic",
+      "generated_at": "2026-12-07T11:30:28.441606+00:00"
+    }
+  ],
+  "results_by_filter_key": {
+    "Summer | Cell A | India | Supplier 1": {
+      "filter_key": "Summer | Cell A | India | Supplier 1",
+      "filters": {
+        "Season": "Summer",
+        "Cell": "Cell A",
+        "Country": "India",
+        "Supplier": "Supplier 1"
+      },
+      "found": true,
+      "has_current": true,
+      "has_previous": true,
+      "health_status": "healthy",
+      "health_score": 100.0,
+      "comparisons": {
+        "Total Production": {
+          "metric": "Total Production",
+          "unit": "units",
+          "polarity": "higher_is_better",
+          "current": 14220.0,
+          "previous": 12000.0,
+          "current_formatted": "14,220 units",
+          "previous_formatted": "12,000 units",
+          "absolute_change": 2220.0,
+          "percent_change": 18.5,
+          "delta_formatted": "+2,220 units (+18.5%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "significant",
+          "missing_periods": []
+        },
+        "Total Revenue": {
+          "metric": "Total Revenue",
+          "unit": "$",
+          "polarity": "higher_is_better",
+          "current": 586080.0,
+          "previous": 480000.0,
+          "current_formatted": "$586,080",
+          "previous_formatted": "$480,000",
+          "absolute_change": 106080.0,
+          "percent_change": 22.1,
+          "delta_formatted": "+$106,080 (+22.1%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "critical",
+          "missing_periods": []
+        },
+        "Defect Rate": {
+          "metric": "Defect Rate",
+          "unit": "%",
+          "polarity": "lower_is_better",
+          "current": 1.9,
+          "previous": 3.4,
+          "current_formatted": "1.9%",
+          "previous_formatted": "3.4%",
+          "absolute_change": -1.5,
+          "percent_change": -44.12,
+          "delta_formatted": "-1.50 pp (-44.1%)",
+          "direction": "decreased",
+          "outcome": "improvement",
+          "significance": "significant",
+          "missing_periods": []
+        },
+        "Production Efficiency": {
+          "metric": "Production Efficiency",
+          "unit": "%",
+          "polarity": "higher_is_better",
+          "current": 90.0,
+          "previous": 84.2,
+          "current_formatted": "90.0%",
+          "previous_formatted": "84.2%",
+          "absolute_change": 5.8,
+          "percent_change": 6.89,
+          "delta_formatted": "+5.80 pp (+6.9%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "significant",
+          "missing_periods": []
+        },
+        "Supplier Performance": {
+          "metric": "Supplier Performance",
+          "unit": "pts",
+          "polarity": "higher_is_better",
+          "current": 89.0,
+          "previous": 82.0,
+          "current_formatted": "89.0 pts",
+          "previous_formatted": "82.0 pts",
+          "absolute_change": 7.0,
+          "percent_change": 8.54,
+          "delta_formatted": "+7.00 pts (+8.5%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "significant",
+          "missing_periods": []
+        }
+      },
+      "patterns": [
+        {
+          "pattern": "Broad Operational Excellence",
+          "severity": "positive",
+          "detail": "5 tracked metrics improved with zero regressions, reflecting balanced gains across throughput, commercial value, quality, and vendor execution."
+        }
+      ],
+      "data_quality_issues": [],
+      "insights": {
+        "executive_summary": "For Summer | Cell A | India | Supplier 1, current vs. historical performance reflects strong positive momentum: 5 improvement(s), 0 concern(s), and 0 stable metric(s).",
+        "key_insights": [
+          "For Summer | Cell A | India | Supplier 1, current vs. historical performance reflects strong positive momentum: 5 improvement(s), 0 concern(s), and 0 stable metric(s).",
+          "Total Production improved from 12,000 units to 14,220 units (+2,220 units (+18.5%), significant).",
+          "Total Revenue improved from $480,000 to $586,080 (+$106,080 (+22.1%), critical).",
+          "Defect Rate improved from 3.4% to 1.9% (-1.50 pp (-44.1%), significant).",
+          "[Broad Operational Excellence] 5 tracked metrics improved with zero regressions, reflecting balanced gains across throughput, commercial value, quality, and vendor execution."
+        ],
+        "improvements": [
+          "Total Production improved from 12,000 units to 14,220 units (+2,220 units (+18.5%), significant).",
+          "Total Revenue improved from $480,000 to $586,080 (+$106,080 (+22.1%), critical).",
+          "Defect Rate improved from 3.4% to 1.9% (-1.50 pp (-44.1%), significant).",
+          "Production Efficiency improved from 84.2% to 90.0% (+5.80 pp (+6.9%), significant).",
+          "Supplier Performance improved from 82.0 pts to 89.0 pts (+7.00 pts (+8.5%), significant)."
+        ],
+        "concerns": [],
+        "stable_metrics": [],
+        "incomplete_metrics": [],
+        "recommended_actions": [
+          "Document and replicate best practices from Summer | Cell A | India | Supplier 1 across peer cells and suppliers."
+        ],
+        "ai_narrative": "For Summer | Cell A | India | Supplier 1, current vs. historical performance reflects strong positive momentum: 5 improvement(s), 0 concern(s), and 0 stable metric(s)."
+      },
+      "verification": {
+        "passed": true,
+        "mode": "verified_deterministic",
+        "provider": "deterministic",
+        "checks": [
+          {
+            "check": "filter_association",
+            "passed": true,
+            "detail": "Exact filter match confirmed."
+          },
+          {
+            "check": "metric_polarity",
+            "passed": true,
+            "detail": "Metric directions match ground truth."
+          },
+          {
+            "check": "numeric_grounding",
+            "passed": true,
+            "detail": "All 15 cited numeric values verified against dataset."
+          }
+        ],
+        "llm_attempted": false
+      },
+      "provider": "deterministic",
+      "generated_at": "2026-12-07T11:30:28.441141+00:00"
+    },
+    "Summer | Cell A | India | Supplier 2": {
+      "filter_key": "Summer | Cell A | India | Supplier 2",
+      "filters": {
+        "Season": "Summer",
+        "Cell": "Cell A",
+        "Country": "India",
+        "Supplier": "Supplier 2"
+      },
+      "found": true,
+      "has_current": true,
+      "has_previous": true,
+      "health_status": "critical",
+      "health_score": 21.0,
+      "comparisons": {
+        "Total Production": {
+          "metric": "Total Production",
+          "unit": "units",
+          "polarity": "higher_is_better",
+          "current": 11983.0,
+          "previous": 11500.0,
+          "current_formatted": "11,983 units",
+          "previous_formatted": "11,500 units",
+          "absolute_change": 483.0,
+          "percent_change": 4.2,
+          "delta_formatted": "+483 units (+4.2%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "moderate",
+          "missing_periods": []
+        },
+        "Total Revenue": {
+          "metric": "Total Revenue",
+          "unit": "$",
+          "polarity": "higher_is_better",
+          "current": 425425.0,
+          "previous": 455000.0,
+          "current_formatted": "$425,425",
+          "previous_formatted": "$455,000",
+          "absolute_change": -29575.0,
+          "percent_change": -6.5,
+          "delta_formatted": "-$29,575 (-6.5%)",
+          "direction": "decreased",
+          "outcome": "concern",
+          "significance": "moderate",
+          "missing_periods": []
+        },
+        "Defect Rate": {
+          "metric": "Defect Rate",
+          "unit": "%",
+          "polarity": "lower_is_better",
+          "current": 6.4,
+          "previous": 2.8,
+          "current_formatted": "6.4%",
+          "previous_formatted": "2.8%",
+          "absolute_change": 3.6,
+          "percent_change": 128.57,
+          "delta_formatted": "+3.60 pp (+128.6%)",
+          "direction": "increased",
+          "outcome": "concern",
+          "significance": "critical",
+          "missing_periods": []
+        },
+        "Production Efficiency": {
+          "metric": "Production Efficiency",
+          "unit": "%",
+          "polarity": "higher_is_better",
+          "current": 82.0,
+          "previous": 86.5,
+          "current_formatted": "82.0%",
+          "previous_formatted": "86.5%",
+          "absolute_change": -4.5,
+          "percent_change": -5.2,
+          "delta_formatted": "-4.50 pp (-5.2%)",
+          "direction": "decreased",
+          "outcome": "concern",
+          "significance": "significant",
+          "missing_periods": []
+        },
+        "Supplier Performance": {
+          "metric": "Supplier Performance",
+          "unit": "pts",
+          "polarity": "higher_is_better",
+          "current": 78.3,
+          "previous": 87.5,
+          "current_formatted": "78.3 pts",
+          "previous_formatted": "87.5 pts",
+          "absolute_change": -9.2,
+          "percent_change": -10.51,
+          "delta_formatted": "-9.20 pts (-10.5%)",
+          "direction": "decreased",
+          "outcome": "concern",
+          "significance": "critical",
+          "missing_periods": []
+        }
+      },
+      "patterns": [
+        {
+          "pattern": "Revenue-per-Unit Compression",
+          "severity": "warning",
+          "detail": "Total Production rose (+483 units (+4.2%)) while Total Revenue declined (-$29,575 (-6.5%)), indicating potential pricing pressure, product-mix shift, or discounting."
+        },
+        {
+          "pattern": "Supplier-Driven Quality Risk",
+          "severity": "critical",
+          "detail": "Supplier Performance declined (-9.20 pts (-10.5%)) alongside rising Defect Rate (+3.60 pp (+128.6%)), pointing toward upstream raw-material or vendor SLAs."
+        },
+        {
+          "pattern": "Systemic Performance Decline",
+          "severity": "critical",
+          "detail": "4 of 5 comparable metrics deteriorated simultaneously, warranting immediate root-cause investigation across cell operations and supplier inputs."
+        }
+      ],
+      "data_quality_issues": [],
+      "insights": {
+        "executive_summary": "For Summer | Cell A | India | Supplier 2, current vs. historical performance reflects significant operational concerns requiring immediate intervention: 1 improvement(s), 4 concern(s), and 0 stable metric(s).",
+        "key_insights": [
+          "For Summer | Cell A | India | Supplier 2, current vs. historical performance reflects significant operational concerns requiring immediate intervention: 1 improvement(s), 4 concern(s), and 0 stable metric(s).",
+          "Total Production improved from 11,500 units to 11,983 units (+483 units (+4.2%), moderate).",
+          "Total Revenue worsened from $455,000 to $425,425 (-$29,575 (-6.5%), moderate).",
+          "Defect Rate worsened from 2.8% to 6.4% (+3.60 pp (+128.6%), critical).",
+          "Production Efficiency worsened from 86.5% to 82.0% (-4.50 pp (-5.2%), significant).",
+          "[Revenue-per-Unit Compression] Total Production rose (+483 units (+4.2%)) while Total Revenue declined (-$29,575 (-6.5%)), indicating potential pricing pressure, product-mix shift, or discounting.",
+          "[Supplier-Driven Quality Risk] Supplier Performance declined (-9.20 pts (-10.5%)) alongside rising Defect Rate (+3.60 pp (+128.6%)), pointing toward upstream raw-material or vendor SLAs.",
+          "[Systemic Performance Decline] 4 of 5 comparable metrics deteriorated simultaneously, warranting immediate root-cause investigation across cell operations and supplier inputs."
+        ],
+        "improvements": [
+          "Total Production improved from 11,500 units to 11,983 units (+483 units (+4.2%), moderate)."
+        ],
+        "concerns": [
+          "Total Revenue worsened from $455,000 to $425,425 (-$29,575 (-6.5%), moderate).",
+          "Defect Rate worsened from 2.8% to 6.4% (+3.60 pp (+128.6%), critical).",
+          "Production Efficiency worsened from 86.5% to 82.0% (-4.50 pp (-5.2%), significant).",
+          "Supplier Performance worsened from 87.5 pts to 78.3 pts (-9.20 pts (-10.5%), critical)."
+        ],
+        "stable_metrics": [],
+        "incomplete_metrics": [],
+        "recommended_actions": [
+          "Audit quality control checkpoints in Cell A (India) and inspect incoming batches from Supplier 2 to curb the Defect Rate increase (+3.60 pp (+128.6%)).",
+          "Initiate a vendor performance review with Supplier 2 for Summer (India) addressing the -9.20 pts (-10.5%) score drop.",
+          "Review line downtime, changeover times, and staffing utilization in Cell A to recover Production Efficiency (-4.50 pp (-5.2%)).",
+          "Evaluate realized unit pricing, order mix, and discount leakage since output held steady or grew while Total Revenue contracted."
+        ],
+        "ai_narrative": "For Summer | Cell A | India | Supplier 2, current vs. historical performance reflects significant operational concerns requiring immediate intervention: 1 improvement(s), 4 concern(s), and 0 stable metric(s)."
+      },
+      "verification": {
+        "passed": true,
+        "mode": "verified_deterministic",
+        "provider": "deterministic",
+        "checks": [
+          {
+            "check": "filter_association",
+            "passed": true,
+            "detail": "Exact filter match confirmed."
+          },
+          {
+            "check": "metric_polarity",
+            "passed": true,
+            "detail": "Metric directions match ground truth."
+          },
+          {
+            "check": "numeric_grounding",
+            "passed": true,
+            "detail": "All 28 cited numeric values verified against dataset."
+          }
+        ],
+        "llm_attempted": false
+      },
+      "provider": "deterministic",
+      "generated_at": "2026-12-07T11:30:28.441476+00:00"
+    },
+    "Summer | Cell A | USA | Supplier 2": {
+      "filter_key": "Summer | Cell A | USA | Supplier 2",
+      "filters": {
+        "Season": "Summer",
+        "Cell": "Cell A",
+        "Country": "USA",
+        "Supplier": "Supplier 2"
+      },
+      "found": true,
+      "has_current": true,
+      "has_previous": true,
+      "health_status": "watch",
+      "health_score": 65.0,
+      "comparisons": {
+        "Total Production": {
+          "metric": "Total Production",
+          "unit": "units",
+          "polarity": "higher_is_better",
+          "current": 10900.0,
+          "previous": null,
+          "current_formatted": "10,900 units",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Total Revenue": {
+          "metric": "Total Revenue",
+          "unit": "$",
+          "polarity": "higher_is_better",
+          "current": 534100.0,
+          "previous": 510000.0,
+          "current_formatted": "$534,100",
+          "previous_formatted": "$510,000",
+          "absolute_change": 24100.0,
+          "percent_change": 4.73,
+          "delta_formatted": "+$24,100 (+4.7%)",
+          "direction": "increased",
+          "outcome": "improvement",
+          "significance": "moderate",
+          "missing_periods": []
+        },
+        "Defect Rate": {
+          "metric": "Defect Rate",
+          "unit": "%",
+          "polarity": "lower_is_better",
+          "current": null,
+          "previous": 3.1,
+          "current_formatted": "N/A",
+          "previous_formatted": "3.1%",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Current"
+          ]
+        },
+        "Production Efficiency": {
+          "metric": "Production Efficiency",
+          "unit": "%",
+          "polarity": "higher_is_better",
+          "current": 84.5,
+          "previous": 85.0,
+          "current_formatted": "84.5%",
+          "previous_formatted": "85.0%",
+          "absolute_change": -0.5,
+          "percent_change": -0.59,
+          "delta_formatted": "-0.50 pp (-0.6%)",
+          "direction": "decreased",
+          "outcome": "stable",
+          "significance": "minor",
+          "missing_periods": []
+        },
+        "Supplier Performance": {
+          "metric": "Supplier Performance",
+          "unit": "pts",
+          "polarity": "higher_is_better",
+          "current": 81.0,
+          "previous": 83.0,
+          "current_formatted": "81.0 pts",
+          "previous_formatted": "83.0 pts",
+          "absolute_change": -2.0,
+          "percent_change": -2.41,
+          "delta_formatted": "-2.00 pts (-2.4%)",
+          "direction": "decreased",
+          "outcome": "concern",
+          "significance": "moderate",
+          "missing_periods": []
+        }
+      },
+      "patterns": [],
+      "data_quality_issues": [
+        {
+          "type": "normalized_label",
+          "column": "Season",
+          "row": 7,
+          "raw": "  summer ",
+          "normalized": "Summer",
+          "message": "Normalized 'Season' value '  summer ' -> 'Summer'."
+        },
+        {
+          "type": "normalized_label",
+          "column": "Cell",
+          "row": 7,
+          "raw": "cell a",
+          "normalized": "Cell A",
+          "message": "Normalized 'Cell' value 'cell a' -> 'Cell A'."
+        },
+        {
+          "type": "normalized_label",
+          "column": "Country",
+          "row": 7,
+          "raw": "usa",
+          "normalized": "USA",
+          "message": "Normalized 'Country' value 'usa' -> 'USA'."
+        },
+        {
+          "type": "normalized_label",
+          "column": "Supplier",
+          "row": 7,
+          "raw": "supplier 2",
+          "normalized": "Supplier 2",
+          "message": "Normalized 'Supplier' value 'supplier 2' -> 'Supplier 2'."
+        },
+        {
+          "type": "invalid_out_of_range",
+          "column": "Total Production",
+          "period": "Previous",
+          "row": 7,
+          "raw": -450.0,
+          "message": "Invalid negative/out-of-range 'Total Production' value (-450.0) in Previous period (row 7, expected >= 0.0); excluded from calculation."
+        },
+        {
+          "type": "invalid_out_of_range",
+          "column": "Defect Rate",
+          "period": "Current",
+          "row": 8,
+          "raw": 112.5,
+          "message": "Invalid out-of-range 'Defect Rate' value (112.5) in Current period (row 8, expected <= 100.0); excluded from calculation."
+        }
+      ],
+      "insights": {
+        "executive_summary": "For Summer | Cell A | USA | Supplier 2, current vs. historical performance reflects mixed performance requiring targeted attention: 1 improvement(s), 1 concern(s), and 1 stable metric(s).",
+        "key_insights": [
+          "For Summer | Cell A | USA | Supplier 2, current vs. historical performance reflects mixed performance requiring targeted attention: 1 improvement(s), 1 concern(s), and 1 stable metric(s).",
+          "Total Revenue improved from $510,000 to $534,100 (+$24,100 (+4.7%), moderate).",
+          "Supplier Performance worsened from 83.0 pts to 81.0 pts (-2.00 pts (-2.4%), moderate).",
+          "Total Production: Current=10,900 units, Previous=N/A (comparison unavailable due to missing Previous data)."
+        ],
+        "improvements": [
+          "Total Revenue improved from $510,000 to $534,100 (+$24,100 (+4.7%), moderate)."
+        ],
+        "concerns": [
+          "Supplier Performance worsened from 83.0 pts to 81.0 pts (-2.00 pts (-2.4%), moderate)."
+        ],
+        "stable_metrics": [
+          "Production Efficiency remained stable (85.0% -> 84.5%, -0.50 pp (-0.6%))."
+        ],
+        "incomplete_metrics": [
+          "Total Production: Current=10,900 units, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Defect Rate: Current=N/A, Previous=3.1% (comparison unavailable due to missing Current data)."
+        ],
+        "recommended_actions": [
+          "Initiate a vendor performance review with Supplier 2 for Summer (USA) addressing the -2.00 pts (-2.4%) score drop.",
+          "Remediate 6 data quality issue(s) flagged for Summer | Cell A | USA | Supplier 2 in upstream ETL pipelines before executive sign-off."
+        ],
+        "ai_narrative": "For Summer | Cell A | USA | Supplier 2, current vs. historical performance reflects mixed performance requiring targeted attention: 1 improvement(s), 1 concern(s), and 1 stable metric(s)."
+      },
+      "verification": {
+        "passed": true,
+        "mode": "verified_deterministic",
+        "provider": "deterministic",
+        "checks": [
+          {
+            "check": "filter_association",
+            "passed": true,
+            "detail": "Exact filter match confirmed."
+          },
+          {
+            "check": "metric_polarity",
+            "passed": true,
+            "detail": "Metric directions match ground truth."
+          },
+          {
+            "check": "numeric_grounding",
+            "passed": true,
+            "detail": "All 12 cited numeric values verified against dataset."
+          }
+        ],
+        "llm_attempted": false
+      },
+      "provider": "deterministic",
+      "generated_at": "2026-12-07T11:30:28.441563+00:00"
+    },
+    "Summer | Cell B | India | Supplier 1": {
+      "filter_key": "Summer | Cell B | India | Supplier 1",
+      "filters": {
+        "Season": "Summer",
+        "Cell": "Cell B",
+        "Country": "India",
+        "Supplier": "Supplier 1"
+      },
+      "found": true,
+      "has_current": true,
+      "has_previous": false,
+      "health_status": "incomplete",
+      "health_score": 50.0,
+      "comparisons": {
+        "Total Production": {
+          "metric": "Total Production",
+          "unit": "units",
+          "polarity": "higher_is_better",
+          "current": 9800.0,
+          "previous": null,
+          "current_formatted": "9,800 units",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Total Revenue": {
+          "metric": "Total Revenue",
+          "unit": "$",
+          "polarity": "higher_is_better",
+          "current": 392000.0,
+          "previous": null,
+          "current_formatted": "$392,000",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Defect Rate": {
+          "metric": "Defect Rate",
+          "unit": "%",
+          "polarity": "lower_is_better",
+          "current": 2.5,
+          "previous": null,
+          "current_formatted": "2.5%",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Production Efficiency": {
+          "metric": "Production Efficiency",
+          "unit": "%",
+          "polarity": "higher_is_better",
+          "current": 87.2,
+          "previous": null,
+          "current_formatted": "87.2%",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        },
+        "Supplier Performance": {
+          "metric": "Supplier Performance",
+          "unit": "pts",
+          "polarity": "higher_is_better",
+          "current": 86.0,
+          "previous": null,
+          "current_formatted": "86.0 pts",
+          "previous_formatted": "N/A",
+          "absolute_change": null,
+          "percent_change": null,
+          "delta_formatted": "N/A (incomplete data)",
+          "direction": "unavailable",
+          "outcome": "incomplete",
+          "significance": "unavailable",
+          "missing_periods": [
+            "Previous"
+          ]
+        }
+      },
+      "patterns": [],
+      "data_quality_issues": [
+        {
+          "type": "missing_historical_period",
+          "period": "Previous",
+          "message": "Missing 'Previous' historical record for Summer | Cell B | India | Supplier 1."
+        }
+      ],
+      "insights": {
+        "executive_summary": "For Summer | Cell B | India | Supplier 1, only Current period metrics are available; historical comparison cannot be completed until Previous period records are supplied.",
+        "key_insights": [
+          "For Summer | Cell B | India | Supplier 1, only Current period metrics are available; historical comparison cannot be completed until Previous period records are supplied.",
+          "Total Production: Current=9,800 units, Previous=N/A (comparison unavailable due to missing Previous data)."
+        ],
+        "improvements": [],
+        "concerns": [],
+        "stable_metrics": [],
+        "incomplete_metrics": [
+          "Total Production: Current=9,800 units, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Total Revenue: Current=$392,000, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Defect Rate: Current=2.5%, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Production Efficiency: Current=87.2%, Previous=N/A (comparison unavailable due to missing Previous data).",
+          "Supplier Performance: Current=86.0 pts, Previous=N/A (comparison unavailable due to missing Previous data)."
+        ],
+        "recommended_actions": [],
+        "ai_narrative": "For Summer | Cell B | India | Supplier 1, only Current period metrics are available; historical comparison cannot be completed until Previous period records are supplied."
+      },
+      "verification": {
+        "passed": true,
+        "mode": "verified_deterministic",
+        "provider": "deterministic",
+        "checks": [
+          {
+            "check": "filter_association",
+            "passed": true,
+            "detail": "Exact filter match confirmed."
+          },
+          {
+            "check": "metric_polarity",
+            "passed": true,
+            "detail": "Metric directions match ground truth."
+          },
+          {
+            "check": "numeric_grounding",
+            "passed": true,
+            "detail": "All 1 cited numeric values verified against dataset."
+          }
+        ],
+        "llm_attempted": false
+      },
+      "provider": "deterministic",
+      "generated_at": "2026-12-07T11:30:28.441606+00:00"
+    }
+  }
+}

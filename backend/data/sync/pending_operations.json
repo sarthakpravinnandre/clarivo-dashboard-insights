@@ -1,0 +1,16 @@
+[
+  {
+    "id": "create_sync_test_001_1759059216",
+    "operation_type": "create",
+    "dataset_id": "sync_test_001",
+    "data": {
+      "name": "Sync Test Dataset",
+      "rows": 50
+    },
+    "timestamp": "2025-09-28T17:03:36.430591",
+    "status": "failed",
+    "retry_count": 3,
+    "error_message": "Failed to create dataset in DuckDB",
+    "conflict_data": null
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "name": "clarivo-frontend",
+  "version": "1.0.0",
+  "description": "Clarivo AI-powered data analysis tool - Desktop Application",
+  "author": "Clarivo Team",
+  "license": "MIT",
+  "main": "public/electron.js",
+  "homepage": "./",
+  "private": true,
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@tanstack/react-query": "^5.90.12",
+    "@tanstack/react-table": "^8.21.3",
+    "@types/node": "^20.8.10",
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "autoprefixer": "^10.4.16",
+    "axios": "^1.6.0",
+    "canvg": "^4.0.1",
+    "goober": "^2.1.13",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^3.0.2",
+    "lucide-react": "^0.555.0",
+    "papaparse": "^5.5.3",
+    "plotly.js-dist-min": "^3.1.0",
+    "postcss": "^8.4.31",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "react-grid-layout": "^1.5.2",
+    "react-hot-toast": "^2.4.1",
+    "react-icons": "^5.5.0",
+    "react-scripts": "^5.0.1",
+    "react-window": "^2.2.3",
+    "react-window-infinite-loader": "^2.0.0",
+    "recharts": "^2.15.4",
+    "tailwindcss": "^3.3.5",
+    "three": "^0.181.2",
+    "typescript": "^4.9.5",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.4",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^14.5.1",
+    "@types/react-window": "^1.8.8",
+    "@types/three": "^0.181.0",
+    "concurrently": "^8.2.2",
+    "dotenv": "^17.2.2",
+    "electron": "^27.0.4",
+    "electron-builder": "^24.6.4",
+    "http-proxy-middleware": "^3.0.5",
+    "wait-on": "^7.2.0"
+  },
+  "scripts": {
+    "prestart": "node -e \"if (!process.env.SKIP_ENV_SETUP) require('dotenv').config({ path: '.env' });\"",
+    "start": "react-scripts start",
+    "prebuild": "node -e \"if (!process.env.SKIP_ENV_SETUP) require('dotenv').config({ path: '.env' });\"",
+    "build": "react-scripts build && node copy-assets.js",
+    "test": "react-scripts test",
+    "typecheck": "tsc --noEmit",
+    "eject": "react-scripts eject",
+    "electron": "electron .",
+    "electron-dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron-pack": "electron-builder",
+    "preelectron-pack": "npm run build",
+    "dist": "npm run build && electron-builder",
+    "dev": "concurrently \"npm start\" \"wait-on http://localhost:3000 && npm run electron\"",
+    "setup-backend": "echo Backend setup skipped for simple installation",
+    "postinstall": "echo Installation completed"
+  },
+  "build": {
+    "appId": "com.clarivo.app",
+    "productName": "Clarivo",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "public/electron.js",
+      "public/preload.js",
+      "public/logo.jpg",
+      "public/favicon.ico",
+      "public/favicon-16x16.png",
+      "public/favicon-32x32.png",
+      "public/apple-touch-icon.png",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "public/logo.jpg",
+        "to": "logo.jpg"
+      },
+      {
+        "from": "public/backend/clarivo-backend",
+        "to": "backend/clarivo-backend"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "public/logo.jpg"
+    },
+    "win": {
+      "icon": "public/favicon-16x16.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "public/logo.jpg"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "backend/**",
+      "**/*.py",
+      "**/*.pyc",
+      "**/*.pyd",
+      "**/*.dll"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
