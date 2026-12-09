@@ -289,3 +289,5 @@ debug-log.txt
 !outputs/
 !outputs/**
 
+.vercel
+.env*

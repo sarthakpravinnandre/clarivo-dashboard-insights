@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import toast from 'react-hot-toast';
-import { API_BASE } from '../services/api';
+import { API_BASE, WS_BASE } from '../services/api';
 
 interface RealTimeDataManagerProps {
   onDataUpdate?: (data: any) => void;
@@ -50,7 +50,7 @@ const useRealTimeDataManager = ({ onDataUpdate }: RealTimeDataManagerProps) => {
     }
 
     try {
-      const ws = new WebSocket('ws://localhost:8000/ws/realtime');
+      const ws = new WebSocket(WS_BASE);
       
       ws.onopen = () => {
         setIsConnected(true);

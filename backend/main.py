@@ -28,16 +28,22 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
 )
 
-# CORS: allow localhost dev, Electron (file:// -> Origin: null)
+# CORS: allow localhost dev, Electron (file:// -> Origin: null), and production Vercel frontends
+_cors_origins = list(dict.fromkeys([
+    *settings.CORS_ORIGINS,
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001",
+    "https://clarivo-dashboard-insights-y9yl.vercel.app",
+    "https://frontend-mu-six-4s3dqqrfn.vercel.app",
+    "https://frontend-mu-six-4s3dqqrfnr.vercel.app",
+    "https://clarivo-dashboard-insights-6tm7.vercel.app",
+    "null",
+]))
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://localhost:3001",
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:3001",
-        "null",
-    ],
+    allow_origins=_cors_origins,
     allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],

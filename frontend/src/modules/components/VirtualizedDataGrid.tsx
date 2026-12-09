@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Grid } from 'react-window';
 import axios from 'axios';
+import { API_BASE } from '../services/api';
 
 // Types
 interface VirtualizedDataGridProps {
@@ -47,7 +48,7 @@ export const VirtualizedDataGrid: React.FC<VirtualizedDataGridProps> = ({
 
   // API function
   const queryDatasetData = useCallback(async (datasetId: string, request: DataQueryRequest): Promise<DataQueryResponse> => {
-    const response = await axios.post(`/api/v1/datasets/${datasetId}/query`, request);
+    const response = await axios.post(`${API_BASE}/datasets/${datasetId}/query`, request);
     return response.data;
   }, []);
 

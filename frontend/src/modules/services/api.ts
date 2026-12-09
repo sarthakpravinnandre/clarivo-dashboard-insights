@@ -37,10 +37,13 @@ async function dedupedAxiosGet<T>(url: string, params?: any): Promise<T> {
 	return promise;
 }
 
+// Production FastAPI backend (Vercel project: clarivo-dashboard-insights-6tm7)
+export const PRODUCTION_API_ORIGIN = 'https://clarivo-dashboard-insights-6tm7.vercel.app';
+
 // Resolve API base in this priority:
 // 1) Electron preload: window.clarivo.apiBase (production desktop)
 // 2) REACT_APP_API_BASE or REACT_APP_API_BASE_URL (dev/custom overrides)
-// 3) On localhost/Electron -> http://127.0.0.1:8000; on hosted web (e.g. Vercel Services) -> same-origin /api/v1
+// 3) On localhost/Electron -> http://127.0.0.1:8000; on hosted web -> production FastAPI origin
 const isLocalHost =
 	typeof window !== 'undefined' &&
 	(window.location.hostname === 'localhost' ||
@@ -51,9 +54,18 @@ const runtimeBase = (
     typeof window !== 'undefined' && (window as any)?.clarivo?.apiBase
 ) || process.env.REACT_APP_API_BASE
  || process.env.REACT_APP_API_BASE_URL
- || (isLocalHost ? 'http://127.0.0.1:8000' : '');
+ || (isLocalHost ? 'http://127.0.0.1:8000' : PRODUCTION_API_ORIGIN);
 
-export const API_BASE = runtimeBase ? `${runtimeBase.replace(/\/+$/, '')}/api/v1` : '/api/v1';
+// Normalize so `/api/v1` is appended exactly once, even if the override already includes it.
+const stripTrailingSlashes = (value: string) => value.replace(/\/+$/, '');
+const originBase = stripTrailingSlashes(runtimeBase || '').replace(/\/api\/v1$/, '');
+
+export const API_BASE = originBase ? `${originBase}/api/v1` : '/api/v1';
+
+// WebSocket origin derived from the same backend (used by Real-Time Data).
+export const WS_BASE = originBase
+	? `${originBase.replace(/^http:/i, 'ws:').replace(/^https:/i, 'wss:')}/ws/realtime`
+	: '/ws/realtime';
 
 // Helpful debug so we can see where the frontend is calling
 try { console.info('[Clarivo] API_BASE ->', API_BASE); } catch {}
