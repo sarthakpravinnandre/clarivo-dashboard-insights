@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.websockets import WebSocket, WebSocketDisconnect
-from app.core.config import settings
+from app.core.config import settings, get_writable_dir, is_serverless
 from app.api.api_v1.api import api_router
 from app.services.sqlite_service import sqlite_service
 from app.services.migration_service import migration_service
@@ -70,7 +70,7 @@ class JSONSerializationMiddleware:
 app.add_middleware(JSONSerializationMiddleware)
 
 # Initialize real-time data cache
-CACHE_DB = os.path.join(os.path.dirname(__file__), "data", "realtime_cache.db")
+CACHE_DB = str(get_writable_dir("data") / "realtime_cache.db")
 
 def init_realtime_cache():
     """Initialize the real-time data cache database"""
@@ -235,14 +235,15 @@ async def startup_event():
         await sqlite_service.initialize()
         logger.info("SQLite service initialized")
         
-        # Initialize Ollama service (auto-start if needed)
-        logger.info("Initializing AI services...")
-        from app.services.ollama_service import ollama_service
-        ollama_ready = await ollama_service.start_ollama_server()
-        if ollama_ready:
-            logger.info("✅ AI services ready (Ollama)")
-        else:
-            logger.info("⚠️ Ollama not available - some AI features may be limited")
+        # Initialize Ollama service (auto-start if needed locally; skip on serverless)
+        if not is_serverless():
+            logger.info("Initializing AI services...")
+            from app.services.ollama_service import ollama_service
+            ollama_ready = await ollama_service.start_ollama_server()
+            if ollama_ready:
+                logger.info("✅ AI services ready (Ollama)")
+            else:
+                logger.info("⚠️ Ollama not available - some AI features may be limited")
         
         # Check for migration if enabled
         if settings.AUTO_MIGRATE_ON_STARTUP:

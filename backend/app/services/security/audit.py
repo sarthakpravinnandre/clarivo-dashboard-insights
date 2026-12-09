@@ -7,6 +7,9 @@ from typing import Any, Dict, Optional
 
 
 def _audit_log_path() -> Path:
+    from app.core.config import get_writable_dir, is_serverless
+    if is_serverless():
+        return get_writable_dir("logs") / "online_audit.log"
     # .../backend/app/services/security/audit.py -> parents[3] == .../backend
     backend_root = Path(__file__).resolve().parents[3]
     return backend_root / "logs" / "online_audit.log"

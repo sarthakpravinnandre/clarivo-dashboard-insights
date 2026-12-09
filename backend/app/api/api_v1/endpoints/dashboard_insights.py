@@ -116,7 +116,8 @@ async def batch_analyze_dashboard(request: BatchInsightsRequest) -> Dict[str, An
         )
 
         if request.export_outputs:
-            export_dir = Path(__file__).resolve().parents[4] / "exports" / "dashboard_insights"
+            from app.core.config import get_writable_dir
+            export_dir = get_writable_dir("exports") / "dashboard_insights"
             export_dir.mkdir(parents=True, exist_ok=True)
             out_json = export_dir / "batch_insights.json"
             out_json.write_text(json.dumps(result, indent=2), encoding="utf-8")

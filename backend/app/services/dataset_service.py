@@ -10,8 +10,13 @@ import logging
 from datetime import datetime
 from typing import Dict, List, Any, Optional
 from pathlib import Path
-import plotly.express as px
-from plotly.utils import PlotlyJSONEncoder
+try:
+    import plotly.express as px
+    from plotly.utils import PlotlyJSONEncoder
+except ImportError:
+    px = None
+    PlotlyJSONEncoder = None
+from app.core.config import get_writable_dir
 from app.core.path_safety import safe_filename
 from app.services.gemini_service import gemini_service
 from app.services.sqlite_service import sqlite_service
@@ -98,10 +103,8 @@ class PandasJSONEncoder(json.JSONEncoder):
 class DatasetService:
     def __init__(self):
         self.datasets = {}  # In-memory cache for backward compatibility
-        self.upload_dir = Path("uploads")
-        self.upload_dir.mkdir(exist_ok=True)
-        self.data_dir = Path("data")
-        self.data_dir.mkdir(exist_ok=True)
+        self.upload_dir = get_writable_dir("uploads")
+        self.data_dir = get_writable_dir("data")
         
         # SQLite services
         self.sqlite_service = sqlite_service
@@ -929,6 +932,8 @@ class DatasetService:
         df = self.datasets[dataset_id]['dataframe']
         
         try:
+            if px is None or PlotlyJSONEncoder is None:
+                raise ValueError("Plotly server-side rendering is unavailable; use /visualization/series.")
             if chart_type == 'histogram' and x_column:
                 fig = px.histogram(df, x=x_column, title=title or f'Distribution of {x_column}')
             elif chart_type == 'scatter' and x_column and y_column:

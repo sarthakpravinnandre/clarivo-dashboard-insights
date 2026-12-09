@@ -22,8 +22,13 @@ class SQLiteService:
     MAX_QUERY_LIMIT = 10_000
     
     def __init__(self, db_path: str = "data/clarivo.db"):
-        self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(exist_ok=True)
+        from app.core.config import get_writable_dir, is_serverless
+
+        if is_serverless() and db_path == "data/clarivo.db":
+            self.db_path = get_writable_dir("data") / "clarivo.db"
+        else:
+            self.db_path = Path(db_path)
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._connection_pool = {}
         self._initialized = False
     

@@ -1,9 +1,24 @@
 """
 Core configuration settings for Clarivo backend
 """
+import os
+from pathlib import Path
 from typing import Optional, List, Union
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def is_serverless() -> bool:
+    """Detect read-only serverless runtimes (Vercel / AWS Lambda)."""
+    return bool(os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
+
+
+def get_writable_dir(subdir: str) -> Path:
+    """Return a writable directory for data/uploads/exports/logs."""
+    base = Path("/tmp/clarivo") if is_serverless() else Path(".")
+    target = base / subdir
+    target.mkdir(parents=True, exist_ok=True)
+    return target
 
 
 def _parse_size_to_bytes(value: Union[str, int]) -> int:

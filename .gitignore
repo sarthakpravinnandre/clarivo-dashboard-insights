@@ -285,6 +285,7 @@ debug-log.txt
 # Keep certain files
 !.gitkeep
 !dashboard_data.csv
+!backend/data/dashboard_data.csv
 !outputs/
 !outputs/**
 

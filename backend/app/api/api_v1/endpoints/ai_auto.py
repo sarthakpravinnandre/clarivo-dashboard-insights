@@ -20,8 +20,9 @@ logger = logging.getLogger(__name__)
 
 
 def _export_dir_for_dataset(dataset_id: str) -> Path:
+    from app.core.config import get_writable_dir
     safe_id = safe_path_component(dataset_id, field_name="dataset_id")
-    base_dir = Path("exports") / "ai_auto"
+    base_dir = get_writable_dir("exports") / "ai_auto"
     out_dir = base_dir / safe_id
     out_dir.mkdir(parents=True, exist_ok=True)
     return out_dir

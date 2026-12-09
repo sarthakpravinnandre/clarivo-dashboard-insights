@@ -15,7 +15,10 @@ import pandas as pd
 import numpy as np
 from pydantic import BaseModel, Field, validator
 import email_validator
-import phonenumbers
+try:
+    import phonenumbers
+except ImportError:
+    phonenumbers = None
 
 logger = logging.getLogger(__name__)
 
@@ -535,6 +538,9 @@ class ValidationChecker:
     
     def _validate_phone_format(self, phone: str, country_code: str = "US") -> bool:
         """Validate phone format"""
+        if phonenumbers is None:
+            import re
+            return bool(re.fullmatch(r"[\d\s\-\+\(\)]{7,20}", str(phone or "").strip()))
         try:
             parsed_number = phonenumbers.parse(phone, country_code)
             return phonenumbers.is_valid_number(parsed_number)

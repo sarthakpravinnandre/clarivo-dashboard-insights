@@ -18,11 +18,18 @@ from scipy import stats
 from sklearn.cluster import DBSCAN
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import IsolationForest
-import seaborn as sns
-import matplotlib.pyplot as plt
-import plotly.express as px
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
+try:
+    import seaborn as sns
+    import matplotlib.pyplot as plt
+    import plotly.express as px
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+except ImportError:
+    sns = None
+    plt = None
+    px = None
+    go = None
+    make_subplots = None
 from pydantic import BaseModel, Field
 
 logger = logging.getLogger(__name__)

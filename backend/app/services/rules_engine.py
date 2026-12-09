@@ -16,7 +16,10 @@ import pandas as pd
 import numpy as np
 from pydantic import BaseModel, Field
 from dateutil import parser as date_parser
-import phonenumbers
+try:
+    import phonenumbers
+except ImportError:
+    phonenumbers = None
 import email_validator
 
 logger = logging.getLogger(__name__)
@@ -296,6 +299,9 @@ class DeterministicRulesEngine:
             if pd.isna(phone):
                 return phone
             
+            if phonenumbers is None:
+                digits = re.sub(r"\D", "", str(phone))
+                return digits if len(digits) >= 7 else phone
             try:
                 parsed = phonenumbers.parse(str(phone), country_code)
                 if phonenumbers.is_valid_number(parsed):

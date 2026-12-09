@@ -20,8 +20,13 @@ class DuckDBService:
     """Columnar analytics engine built on DuckDB"""
 
     def __init__(self, db_path: str = "data/clarivo.duckdb"):
-        self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        from app.core.config import get_writable_dir, is_serverless
+
+        if is_serverless() and db_path == "data/clarivo.duckdb":
+            self.db_path = get_writable_dir("data") / "clarivo.duckdb"
+        else:
+            self.db_path = Path(db_path)
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = asyncio.Lock()
         self._initialized = False
 
