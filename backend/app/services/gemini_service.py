@@ -317,15 +317,102 @@ class GeminiService:
             if not text:
                 return await self._offline_chat_fallback(df, query, dataset_name)
 
-            # Validate grounding: ensure at least one column name or dataset name is referenced
-            lowered = text.lower()
-            grounded = any(str(c).lower() in lowered for c in columns_list[:20]) or (dataset_name.lower() in lowered)
+            # If the model explicitly says it cannot answer from the dataset, keep that
+            # answer (turned into a helpful, conversational reply) instead of replacing
+            # it with an unrelated dashboard batch summary. This is what made greetings
+            # and general questions look like the chatbot was broken.
+            if self._is_insufficient_answer(text):
+                return self._build_conversational_fallback(
+                    query, dataset_name, df, columns_list
+                )
+
+            # Validate grounding: ensure at least one column name or dataset name is
+            # referenced. Normalize separators so answers that say "Total Revenue"
+            # still match a column stored as "total_revenue".
+            lowered = self._normalize_grounding_text(text)
+            dataset_stem = str(dataset_name).rsplit(".", 1)[0]
+            grounded = (
+                self._normalize_grounding_text(dataset_name) in lowered
+                or self._normalize_grounding_text(dataset_stem) in lowered
+                or any(
+                    self._normalize_grounding_text(c) in lowered
+                    for c in columns_list
+                    if str(c).strip()
+                )
+            )
             if not grounded:
-                return await self._offline_chat_fallback(df, query, dataset_name)
+                return self._build_conversational_fallback(
+                    query, dataset_name, df, columns_list
+                )
             return text
         except Exception as e:
             print(f"Gemini/Ollama Error in chat: {str(e)}")
             return await self._offline_chat_fallback(df, query, dataset_name)
+
+    @staticmethod
+    def _normalize_grounding_text(value: Any) -> str:
+        """Lowercase and normalize separators for loose grounding checks."""
+        return " ".join(str(value).lower().replace("_", " ").replace("-", " ").split())
+
+    @staticmethod
+    def _is_insufficient_answer(text: str) -> bool:
+        """Detect the model's explicit 'cannot answer from the dataset' reply."""
+        lowered = (text or "").lower()
+        markers = (
+            "don't have enough information",
+            "do not have enough information",
+            "not enough information",
+            "cannot answer",
+            "can't answer",
+            "unable to answer",
+            "no information available",
+        )
+        return any(marker in lowered for marker in markers)
+
+    def _build_conversational_fallback(
+        self,
+        query: str,
+        dataset_name: str,
+        df: pd.DataFrame,
+        columns_list: List[str],
+    ) -> str:
+        """Friendly reply for greetings / questions not derivable from the dataset.
+
+        Keeps the assistant on-topic and avoids dumping an unrelated dashboard
+        batch report when the user says "hi" or asks something off-topic.
+        """
+        import re
+
+        clean_query = (
+            (query or "")
+            .split("\n\nPREVIOUS CONVERSATION:")[0]
+            .split("\n\nDATASET CONTEXT:")[0]
+            .strip()
+        )
+        preview_cols = ", ".join(map(str, columns_list[:8]))
+        suggestions = (
+            "You can ask me things like:\n"
+            "- \"What are the key trends?\"\n"
+            "- \"Summarize the main findings\"\n"
+            "- \"Find outliers or correlations\"\n"
+            "- \"Compare Summer Cell A India Supplier 1\"\n"
+            "- \"What is the average defect rate?\""
+        )
+
+        if re.fullmatch(r"(hi|hello|hey|yo|hola|namaste|good (morning|afternoon|evening))[!.\s]*",
+                        clean_query.lower()):
+            return (
+                f"Hello! I'm **Clarivo AI**, analyzing **`{dataset_name}`** "
+                f"({df.shape[0]:,} rows × {df.shape[1]} columns).\n\n"
+                f"Columns I can work with: {preview_cols}.\n\n{suggestions}"
+            )
+
+        return (
+            f"I couldn't find an answer to that in **`{dataset_name}`**.\n\n"
+            f"I can only answer using this dataset's columns: {preview_cols}.\n\n"
+            f"Try asking about a specific column, trend, correlation, outlier, or filter "
+            f"combination.\n\n{suggestions}"
+        )
 
     async def _offline_chat_fallback(self, df: pd.DataFrame, query: str, dataset_name: str) -> str:
         """
