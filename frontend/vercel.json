@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://clarivo-dashboard-insights-vzod.vercel.app/api/:path*"
+    }
+  ]
+}
