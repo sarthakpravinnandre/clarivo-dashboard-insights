@@ -1,0 +1,9 @@
+# Backend deployment context (project Root Directory = backend)
+frontend
+node_modules
+.git
+.vercel
+**/__pycache__
+**/*.pyc
+.env
+.env.*
