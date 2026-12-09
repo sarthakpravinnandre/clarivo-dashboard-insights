@@ -12,6 +12,7 @@ import importlib
 warnings.filterwarnings('ignore')
 
 from app.core.path_safety import safe_filename, resolve_under_base
+from app.core.config import get_writable_dir
 
 from app.services.rag_service import rag_pipeline
 from app.services.ollama_service import ollama_service
@@ -832,7 +833,7 @@ class LightweightAIProcessor:
         dataset_id: Optional[str] = None,
         source_file_path: Optional[str] = None,
         chunk_size: int = 5000,
-        export_base_dir: str = "exports/ai_auto",
+        export_base_dir: Optional[str] = None,
         api_key: Optional[str] = None
     ) -> Dict[str, Any]:
         """
@@ -840,6 +841,10 @@ class LightweightAIProcessor:
         """
         try:
             logger.info(f"Starting auto-processing for {dataset_name}")
+
+            if not export_base_dir:
+                from app.core.config import get_writable_dir
+                export_base_dir = str(get_writable_dir("exports") / "ai_auto")
             
             # Initialize result structure
             result = {
@@ -2490,7 +2495,7 @@ class LightweightAIProcessor:
         # Persist report files to disk for low-memory clients instead of embedding large payloads
         import os
 
-        base_dir = Path("exports") / "ai_auto"
+        base_dir = Path((get_writable_dir("exports") / "ai_auto"))
         if export_dir:
             try:
                 export_dir = str(resolve_under_base(base_dir, Path(export_dir)))

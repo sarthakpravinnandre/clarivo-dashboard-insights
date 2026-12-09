@@ -122,6 +122,7 @@ export const EnhancedVisualizationStudio: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          dataset_id: selectedId,
           chart_type: customChart.type,
           title: customChart.title,
           config: {
