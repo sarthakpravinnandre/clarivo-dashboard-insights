@@ -139,6 +139,8 @@ Both projects are linked to the GitHub repo `sarthakpravinnandre/clarivo-dashboa
 - The CSP in `frontend/public/index.html` allows `https://clarivo-dashboard-insights-6tm7.vercel.app` and `https://*.vercel.app`.
 - WebSocket connections use `WS_BASE` derived from the API origin (http→ws, https→wss).
 
+## Live URL :- https://clarivo-dashboard-insights-y9yl.vercel.app
+
 ## License
 
 This project is proprietary and owned by Sarthak Nandre. All rights reserved.
